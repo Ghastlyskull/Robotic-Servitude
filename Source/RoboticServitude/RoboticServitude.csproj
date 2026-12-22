@@ -1,0 +1,29 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<BaseOutputPath>D:\Games\steamapps\common\RimWorld\Mods\Robotic-Servitude-Update\1.7\Assemblies</BaseOutputPath>
+		<ProduceReferenceAssembly>False</ProduceReferenceAssembly>
+	</PropertyGroup>
+	<Target Name="PostBuild" AfterTargets="PostBuildEvent">
+		<Copy
+			SourceFiles="$(TargetPath)"
+			DestinationFolder="$(BaseOutputPath)"
+			SkipUnchangedFiles="true" />
+		<RemoveDir Directories="$(BaseOutputPath)\Debug" />
+	</Target>
+	<ItemGroup>
+		<PackageReference Include="Krafs.Publicizer" Version="2.3.2">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+		<PackageReference Include="Krafs.Rimworld.Ref" Version="1.7.5041" />
+		<PackageReference Include="Lib.Harmony" Version="2.4.3" />
+	</ItemGroup>
+	<ItemGroup>
+		<Publicize Include="Assembly-CSharp:RimWorld.ITab_Pawn_Gear.SelPawnForGear" />
+	</ItemGroup>
+
+</Project>

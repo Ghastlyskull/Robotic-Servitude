@@ -4,7 +4,7 @@ namespace RoboticServitude
 {
     public class CompProperties_GlitchVolatility : CompProperties
     {
-        public float mentalBreakRatePerDay;
+        public float mentalBreakChanceMultiplier = 1f;
         public List<MentalStateDef> mentalBreaks;
         public CompProperties_GlitchVolatility()
         {

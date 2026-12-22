@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<IncidentDef>
+		<defName>Gha_ServitorGonePostal</defName>
+		<label>servitor breakdown</label>
+		<targetTags>
+			<li>Map_PlayerHome</li>
+		</targetTags>
+		<workerClass>RoboticServitude.IncidentWorker_ServitorGonePostal</workerClass>
+		<letterLabel>-</letterLabel>
+		<letterText>...</letterText>
+		<letterDef>ThreatBig</letterDef>
+		<baseChance>1</baseChance>
+		<category>ThreatBig</category>
+	</IncidentDef>
+</Defs>
