@@ -9,8 +9,11 @@ namespace RoboticServitude
     {
         public bool autoFix = false;
         public CompProperties_GlitchVolatility Props => props as CompProperties_GlitchVolatility;
-        public int? nextMentalBreakTick;
+        public float MentalBreakChanceMultiplier => Props.mentalBreakChanceMultiplier;
+        public int ticksSinceLastMentalBreak;
         public Effecter effecter;
+        public int mentalBreakTicksMultiplied => (int)(ticksSinceLastMentalBreak * MentalBreakChanceMultiplier);
+
         public override void CompTick()
         {
             base.CompTick();
@@ -24,16 +27,9 @@ namespace RoboticServitude
             {
                 effecter?.Cleanup();
                 effecter = null;
-                if (nextMentalBreakTick is null || nextMentalBreakTick == 0)
-                {
-                    SetNextMentalBreakTick();
-                }
-                if (nextMentalBreakTick != null && Find.TickManager.TicksGame >= nextMentalBreakTick)
-                {
-                    pawn.mindState.mentalStateHandler.TryStartMentalState(Props.mentalBreaks.RandomElement());
-                    nextMentalBreakTick = null;
-                }
+                ticksSinceLastMentalBreak = 0;
             }
+            ticksSinceLastMentalBreak++;
         }
         public override IEnumerable<Gizmo> CompGetGizmosExtra()
         {
@@ -52,30 +48,21 @@ namespace RoboticServitude
             }
         }
 
-        public void SetNextMentalBreakTick()
+        public MentalStateDef StartMentalBreak()
         {
-            if (Props.mentalBreakRatePerDay > 0)
+            MentalStateDef mentalStateDef = Props.mentalBreaks.RandomElement();
+            if(((Pawn)this.parent).mindState.mentalStateHandler.TryStartMentalState(mentalStateDef))
             {
-                nextMentalBreakTick = (int)(Find.TickManager.TicksGame + (GenDate.TicksPerDay / Props.mentalBreakRatePerDay));
+                return mentalStateDef;
             }
-            else
-            {
-                nextMentalBreakTick = null;
-            }
+            return null;
         }
 
         public override void PostExposeData()
         {
             base.PostExposeData();
-            Scribe_Values.Look(ref nextMentalBreakTick, "nextMentalBreakTick");
+            Scribe_Values.Look(ref ticksSinceLastMentalBreak, "ticksSinceLastMentalBreak");
             Scribe_Values.Look(ref autoFix, "autoFix", false);
-            if (Scribe.mode == LoadSaveMode.PostLoadInit)
-            {
-                if (nextMentalBreakTick == 0)
-                {
-                    SetNextMentalBreakTick();
-                }
-            }
         }
     }
 }

@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="RoboticServitude/RoboticServitude.csproj" />
+  <Project Path="VEFCompat/VEFCompat.csproj" Id="74ed79e6-ab77-4a5d-a564-aa10de4735da" />
+  <Project Path="VFEPCompat/VFEPCompat.csproj" Id="0f284e4f-2bd6-404c-bb84-0b1b8220c902" />
+</Solution>
